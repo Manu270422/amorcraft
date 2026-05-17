@@ -2,6 +2,8 @@
 
 # 💖 AmorCraft
 
+https://manu270422.github.io/amorcraft/
+
 ### Creador Profesional de Detalles Románticos en HTML
 
 *Una herramienta web que construyo para diseñar regalos digitales interactivos, autocontenidos y listos para enviar por WhatsApp.*
@@ -59,23 +61,23 @@ El proyecto tiene **dos capas bien diferenciadas** que conviven en el mismo `ind
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  CAPA 1: EL PANEL CONSTRUCTOR (lo que uso yo)            │
+│  CAPA 1: EL PANEL CONSTRUCTOR (lo que uso yo)           │
 │  ───────────────────────────────────────────────────    │
-│  • Formulario de personalización en tiempo real          │
-│  • Vista previa en vivo dentro de un mockup de celular    │
-│  • Compresión automática de imágenes con Canvas           │
-│  • Conversión de archivos a Base64                        │
+│  • Formulario de personalización en tiempo real         │
+│  • Vista previa en vivo dentro de un mockup de celular  │
+│  • Compresión automática de imágenes con Canvas         │
+│  • Conversión de archivos a Base64                      │
 └─────────────────────────────────────────────────────────┘
                           │
                           │  genera dinámicamente
                           ▼
 ┌─────────────────────────────────────────────────────────┐
-│  CAPA 2: EL REGALO FINAL (lo que recibe la pareja)       │
+│  CAPA 2: EL REGALO FINAL (lo que recibe la pareja)      │
 │  ───────────────────────────────────────────────────    │
-│  • Archivo .html 100% autocontenido y offline             │
-│  • Fotos y música incrustadas en el propio código         │
-│  • Iconos en SVG nativo, sin librerías externas           │
-│  • Animaciones, contador, reproductor y mini-juego         │
+│  • Archivo .html 100% autocontenido y offline           │
+│  • Fotos y música incrustadas en el propio código       │
+│  • Iconos en SVG nativo, sin librerías externas         │
+│  • Animaciones, contador, reproductor y mini-juego      │
 └─────────────────────────────────────────────────────────┘
 ```
 
@@ -220,7 +222,7 @@ Funcionalidades que tengo en mente para próximas versiones:
 
 ## 👨‍💻 Sobre mí
 
-Soy estudiante del programa **Análisis y Desarrollo de Software (ADSO)** del **SENA** y desarrollador independiente detrás de la marca **El Mundo de Manu**, donde diseño y vendo proyectos web interactivos premium.
+Soy estudiante de Ingeniería Informática en el Instituto Universitario de la Paz UNIPAZ y a su vez soy estudiante del programa **Análisis y Desarrollo de Software (ADSO)** del **SENA** y desarrollador independiente detrás de la marca **El Mundo de Manu**, donde diseño y vendo proyectos web interactivos premium.
 
 AmorCraft representa la unión de mis dos mundos: la formación técnica formal y la aplicación real de esos conocimientos en un producto que resuelve un problema concreto y genera valor.
 
