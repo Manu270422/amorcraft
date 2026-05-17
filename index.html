@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmorCraft - Creador Profesional de Detalles Románticos HTML</title>
+    <!-- Cargo Tailwind CSS para estilizar rápido la interfaz de mi constructor -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cargo las fuentes de Google que uso en el diseño -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Cargo Font Awesome para tener todos los iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Aquí defino los estilos base de mi panel constructor */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #fff5f5 0%, #fed7d7 50%, #fecdd3 100%);
+            min-height: 100vh;
+        }
+        /* Clase para usar la fuente cursiva romántica donde la necesite */
+        .dancing-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Clase para usar la fuente serif elegante */
+        .playfair-font {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Personalizo la barra de scroll para que combine con el tema rosa */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(254, 226, 226, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f43f5e;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-rose-500 selection:text-white">
+
+    <!-- ===================== ENCABEZADO (HEADER) ===================== -->
+    <!-- Esta es la barra superior fija con el logo y el botón de la guía -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/70 border-b border-rose-100 px-4 py-3 md:px-8 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 flex items-center justify-center text-white shadow-lg shadow-rose-500/30">
+                <i class="fa-solid fa-heart animate-pulse text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">AmorCraft</h1>
+                <p class="text-[10px] text-rose-500 font-semibold tracking-wider uppercase">Creador de Regalos Digitales</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                Exportador Offline Autocontenido Activo
+            </span>
+        </div>
+    </header>
+
+    <!-- ===================== CONTENEDOR PRINCIPAL ===================== -->
+    <!-- Uso un grid de 12 columnas: 7 para los controles y 5 para la vista previa -->
+    <main class="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 pb-24">
+        
+        <!-- ===== PANEL IZQUIERDO: CONTROLES DE EDICIÓN (7 columnas) ===== -->
+        <section class="lg:col-span-7 bg-white/80 backdrop-blur-md rounded-3xl p-6 md:p-8 shadow-xl border border-white/50 flex flex-col gap-6">
+            
+            <!-- Título de la sección de personalización -->
+            <div>
+                <div class="flex items-center gap-2 text-rose-600 mb-1">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span class="text-xs font-bold uppercase tracking-widest">Paso 1: Personaliza tu Regalo</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-800 playfair-font">Diseña el Detalle Romántico</h2>
+                <p class="text-slate-500 text-sm mt-1">Completa los campos a continuación. Los cambios se verán reflejados en tiempo real en la vista previa de la derecha.</p>
+            </div>
+
+            <!-- ===== SELECCIÓN DE TEMA DE COLOR ===== -->
+            <!-- Cada botón llama a setTheme() con el nombre del tema correspondiente -->
+            <div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-100">
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-palette mr-1 text-rose-500"></i> Tema del Diseño
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button onclick="setTheme('red-love')" id="btn-theme-red-love" class="theme-btn p-3 rounded-xl border-2 border-rose-500 bg-white text-left transition-all hover:scale-[1.02]">
+                        <div class="w-6 h-6 rounded-full bg-red-600 mb-2 border border-slate-200"></div>
+                        <span class="text-xs font-bold text-slate-800 block">Amor Clásico</span>
+                        <span class="text-[10px] text-slate-400 block">Rojo apasionado</span>
+                    </button>
+                    <button onclick="setTheme('sweet-pink')" id="btn-theme-sweet-pink" class="theme-btn p-3 rounded-xl border-2 border-transparent bg-white text-left transition-all hover:scale-[1.02]">
+                        <div class="w-6 h-6 rounded-full bg-pink-400 mb-2 border border-slate-200"></div>
+                        <span class="text-xs font-bold text-slate-800 block">Pastel Lindo</span>
+                        <span class="text-[10px] text-slate-400 block">Rosa y ternura</span>
+                    </button>
+                    <button onclick="setTheme('dark-luxury')" id="btn-theme-dark-luxury" class="theme-btn p-3 rounded-xl border-2 border-transparent bg-white text-left transition-all hover:scale-[1.02]">
+                        <div class="w-6 h-6 rounded-full bg-slate-950 mb-2 border border-slate-800"></div>
+                        <span class="text-xs font-bold text-slate-800 block">Noche Estrellada</span>
+                        <span class="text-[10px] text-slate-400 block">Elegancia oscura</span>
+                    </button>
+                    <button onclick="setTheme('emerald-gold')" id="btn-theme-emerald-gold" class="theme-btn p-3 rounded-xl border-2 border-transparent bg-white text-left transition-all hover:scale-[1.02]">
+                        <div class="w-6 h-6 rounded-full bg-emerald-800 mb-2 border border-yellow-500"></div>
+                        <span class="text-xs font-bold text-slate-800 block">Esmeralda & Oro</span>
+                        <span class="text-[10px] text-slate-400 block">Mágico y místico</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== CAMPOS DE TEXTO: NOMBRES ===== -->
+            <!-- Cada input llama a updatePreview() para refrescar la vista previa al escribir -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Tu Nombre</label>
+                    <input type="text" id="input-sender" value="Tu Nombre" oninput="updatePreview()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Nombre de tu Pareja</label>
+                    <input type="text" id="input-partner" value="Mi Persona Favorita" oninput="updatePreview()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm">
+                </div>
+            </div>
+
+            <!-- Campo del título principal que aparece en el regalo -->
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Título del Encabezado</label>
+                <input type="text" id="input-headline" value="Para la personita que ilumina mis días" oninput="updatePreview()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm">
+            </div>
+
+            <!-- ===== FECHA DE ANIVERSARIO ===== -->
+            <!-- Con esta fecha calculo el contador de tiempo juntos -->
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">
+                    <i class="fa-solid fa-calendar-heart text-rose-500 mr-1"></i> Fecha de Inicio / Aniversario
+                </label>
+                <input type="date" id="input-date" value="2024-01-01" onchange="updatePreview()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm">
+                <p class="text-[11px] text-slate-400 mt-1">Se mostrará un contador dinámico en tiempo real de los días, horas y minutos transcurridos.</p>
+            </div>
+
+            <!-- ===== CARTA DE AMOR ===== -->
+            <!-- Textarea para el mensaje largo. Respeto los saltos de línea -->
+            <div>
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1.5">Tu Carta de Amor Personalizada</label>
+                <textarea id="input-letter" rows="5" oninput="updatePreview()" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm leading-relaxed">Desde el día en que entraste a mi vida, todo cambió para mejor. Tu sonrisa es mi lugar favorito en el mundo, y cada momento a tu lado es un tesoro que guardo con todo mi corazón.
+
+Gracias por ser mi confidente, mi apoyo incondicional y mi amor más bonito. Esta pequeña página es solo un recordatorio de lo mucho que te amo y de lo feliz que me hace compartir mi vida contigo. ¡Te amo infinitamente!</textarea>
+            </div>
+
+            <!-- ===== CARGA DE FOTOS CON COMPRESIÓN AUTOMÁTICA ===== -->
+            <div class="border border-rose-100 bg-rose-50/20 p-5 rounded-2xl">
+                <div class="flex justify-between items-center mb-3">
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider">
+                        <i class="fa-solid fa-images text-rose-500 mr-1"></i> Fotos de la Galería (Recomendado: 3 a 5 fotos)
+                    </label>
+                    <!-- Aquí muestro cuántas fotos llevo cargadas -->
+                    <span id="photo-counter" class="text-xs font-semibold text-rose-600 bg-rose-100 px-2 py-0.5 rounded-full">0 cargadas</span>
+                </div>
+                
+                <!-- Zona de arrastrar y soltar. El input file está encima pero invisible (opacity-0) -->
+                <div class="border-2 border-dashed border-rose-200 rounded-xl p-6 text-center bg-white cursor-pointer hover:border-rose-400 transition-colors relative" id="dropzone-photos">
+                    <input type="file" id="input-photos" multiple accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="handlePhotoUpload(event)">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl text-rose-400 mb-2"></i>
+                    <p class="text-xs font-semibold text-slate-700">Arrastra o selecciona tus fotos románticas aquí</p>
+                    <p class="text-[10px] text-slate-400 mt-1">¡Tecnología de autocompresión activa para que cargue ultra rápido en celulares!</p>
+                </div>
+
+                <!-- Aquí se van pintando las miniaturas de las fotos cargadas -->
+                <div id="photos-preview-list" class="flex flex-wrap gap-2 mt-4">
+                    <!-- Se rellena dinámicamente desde JavaScript -->
+                </div>
+            </div>
+
+            <!-- ===== CARGA DE LA CANCIÓN MP3 ===== -->
+            <div class="border border-rose-100 bg-rose-50/20 p-5 rounded-2xl">
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-music text-rose-500 mr-1"></i> Música de Fondo (Formato .MP3 de tu celular/PC)
+                </label>
+                
+                <!-- Zona para soltar el audio. El input file invisible está encima -->
+                <div class="border-2 border-dashed border-rose-200 rounded-xl p-5 text-center bg-white cursor-pointer hover:border-rose-400 transition-colors relative" id="dropzone-audio">
+                    <input type="file" id="input-audio" accept="audio/mp3,audio/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="handleAudioUpload(event)">
+                    <i class="fa-solid fa-file-audio text-3xl text-rose-400 mb-2"></i>
+                    <p class="text-xs font-semibold text-slate-700" id="audio-status-text">Selecciona la canción para dedicar</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Se incrustará de forma interna. Se reproducirá con un hermoso reproductor de vinilo interactivo.</p>
+                </div>
+                
+                <!-- Esta cajita aparece cuando ya cargué un audio, con la opción de quitarlo -->
+                <div id="audio-info-container" class="hidden mt-3 flex items-center justify-between bg-white p-2.5 rounded-xl border border-rose-100 text-xs">
+                    <span class="text-slate-600 font-medium truncate max-w-[80%]" id="audio-filename"><i class="fa-solid fa-music text-rose-500 mr-1.5"></i> cancion.mp3</span>
+                    <button onclick="removeAudio()" class="text-red-500 hover:text-red-700 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-trash-can"></i> Quitar
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== PREGUNTA INTERACTIVA (MINI-JUEGO) ===== -->
+            <div class="border border-rose-100 bg-rose-50/20 p-5 rounded-2xl">
+                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-gamepad text-rose-500 mr-1"></i> Mini-Juego / Pregunta Especial Interactiva
+                </label>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-1">Tu Pregunta Especial</label>
+                        <input type="text" id="input-question" value="¿Me das permiso de amarte toda la vida?" oninput="updatePreview()" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-slate-500 mb-1">Mensaje al presionar "Sí" ❤️</label>
+                        <input type="text" id="input-answer-yes" value="¡Siiii! Me haces la persona más feliz del universo completo. 💖🎉" oninput="updatePreview()" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                    </div>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-2"><i class="fa-solid fa-circle-info text-rose-400 mr-1"></i> El botón "No" esquivará el cursor o dedo táctil, haciendo físicamente imposible presionarlo. ¡Diversión garantizada!</p>
+            </div>
+
+        </section>
+
+        <!-- ===== PANEL DERECHO: VISTA PREVIA EN VIVO (5 columnas) ===== -->
+        <section class="lg:col-span-5 flex flex-col gap-4">
+            <!-- Uso sticky para que la vista previa me siga al hacer scroll -->
+            <div class="sticky top-20 flex flex-col gap-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-600 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                        Vista Previa en Vivo (Celular)
+                    </span>
+                    <span class="text-xs text-slate-500"><i class="fa-solid fa-mobile-screen mr-1"></i> Formato de Destinatario</span>
+                </div>
+
+                <!-- Maqueta de un celular para mostrar cómo se verá el regalo -->
+                <div class="relative mx-auto w-full max-w-[370px] h-[720px] bg-slate-900 rounded-[45px] p-3 shadow-2xl border-[6px] border-slate-800 ring-4 ring-slate-800/10 overflow-hidden flex flex-col">
+                    <!-- El "notch" decorativo del celular -->
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-slate-900 rounded-b-2xl z-30 flex items-center justify-center">
+                        <div class="w-12 h-1.5 bg-slate-800 rounded-full mb-1"></div>
+                    </div>
+                    
+                    <!-- La pantalla: aquí cargo el regalo dentro de un iframe aislado -->
+                    <div class="w-full h-full rounded-[38px] overflow-hidden bg-white relative flex flex-col">
+                        <iframe id="preview-frame" class="w-full h-full border-0 select-none pointer-events-auto" sandbox="allow-scripts"></iframe>
+                    </div>
+                </div>
+
+                <!-- ===== TARJETA DE ACCIÓN: DESCARGA ===== -->
+                <div class="bg-gradient-to-br from-rose-500 to-pink-600 p-6 rounded-3xl shadow-lg shadow-rose-500/20 text-white flex flex-col gap-3">
+                    <div class="flex gap-3 items-start">
+                        <div class="bg-white/20 p-2.5 rounded-xl"><i class="fa-solid fa-gift text-2xl"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">¿Todo listo para el envío?</h3>
+                            <p class="text-xs text-rose-100 mt-0.5">Genera y descarga el archivo HTML autocontenido para enviárselo por WhatsApp a su pareja.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Este botón llama a generateAndDownloadHTML() para crear y bajar el archivo final -->
+                    <button onclick="generateAndDownloadHTML()" id="btn-export" class="w-full py-4 px-6 bg-white text-rose-600 font-bold rounded-2xl shadow-xl shadow-rose-950/20 transition-all hover:scale-[1.03] active:scale-95 flex items-center justify-center gap-2 text-md mt-2">
+                        <i class="fa-solid fa-download text-lg"></i> Descargar Detalle Romántico (.html)
+                    </button>
+                    <p class="text-[10px] text-center text-rose-100 opacity-90"><i class="fa-solid fa-shield-heart mr-1"></i> Tus datos nunca se suben a internet. Todo es procesado de forma 100% segura en tu propio navegador.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== MODAL DE ÉXITO ===================== -->
+    <!-- Lo muestro cuando ya se descargó el archivo. Empieza oculto con la clase 'hidden' -->
+    <div id="success-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-rose-100 flex flex-col items-center text-center gap-5">
+            <div class="w-16 h-16 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500 text-3xl animate-bounce">
+                <i class="fa-solid fa-heart-circle-check"></i>
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold text-slate-800 playfair-font">¡Regalo Creado con Éxito!</h3>
+                <p class="text-sm text-slate-500 mt-2">Se ha descargado un archivo de extensión <strong class="text-rose-600">.html</strong> en tu dispositivo.</p>
+            </div>
+            
+            <!-- Pasos para que el cliente sepa cómo enviarlo por WhatsApp -->
+            <div class="bg-rose-50/70 p-4 rounded-2xl text-left text-xs text-slate-600 flex flex-col gap-2 border border-rose-100 w-full">
+                <span class="font-bold text-rose-600 text-[10px] uppercase tracking-wider block mb-1">¿Cómo enviarlo por WhatsApp?</span>
+                <p class="flex items-start gap-1.5">
+                    <span class="bg-rose-100 text-rose-600 font-bold rounded-full w-4 h-4 flex items-center justify-center shrink-0">1</span>
+                    Abre WhatsApp en tu celular o web.
+                </p>
+                <p class="flex items-start gap-1.5">
+                    <span class="bg-rose-100 text-rose-600 font-bold rounded-full w-4 h-4 flex items-center justify-center shrink-0">2</span>
+                    Selecciona el chat de tu novio/a.
+                </p>
+                <p class="flex items-start gap-1.5">
+                    <span class="bg-rose-100 text-rose-600 font-bold rounded-full w-4 h-4 flex items-center justify-center shrink-0">3</span>
+                    Haz clic en el icono de adjuntar (+) y elige <strong class="text-rose-600">"Documento"</strong>.
+                </p>
+                <p class="flex items-start gap-1.5">
+                    <span class="bg-rose-100 text-rose-600 font-bold rounded-full w-4 h-4 flex items-center justify-center shrink-0">4</span>
+                    Selecciona el archivo descargado y envíalo. ¡Al abrirlo se reproducirá todo de inmediato!
+                </p>
+            </div>
+
+            <button onclick="closeModal('success-modal')" class="w-full py-3 bg-rose-500 hover:bg-rose-600 text-white font-bold rounded-xl transition-colors">
+                ¡Entendido, muchas gracias!
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================== JAVASCRIPT PRINCIPAL DEL CONSTRUCTOR ===================== -->
+    <script>
+        /* ===== SILENCIAR EL AVISO DE TAILWIND EN LA CONSOLA =====
+           Tailwind por CDN muestra una advertencia amarilla en la consola.
+           Aqui filtro SOLO ese mensaje, dejando intactas las demas advertencias
+           por si algun dia necesito depurar algo. */
+        (function() {
+            var originalWarn = console.warn;
+            console.warn = function() {
+                var texto = arguments[0] ? String(arguments[0]) : '';
+                if (texto.indexOf('cdn.tailwindcss.com') !== -1) return; // Ignoro solo el aviso de Tailwind
+                originalWarn.apply(console, arguments);
+            };
+        })();
+
+        /* ===== VARIABLES GLOBALES DE ESTADO ===== */
+        /* Aquí guardo todo lo que el usuario va configurando */
+        let activeTheme = 'red-love';   // El tema de color que tengo seleccionado ahora
+        let imagesBase64 = [];          // Lista de fotos ya convertidas a base64
+        let audioBase64 = '';           // El audio en base64 (vacío si no hay)
+        let audioFilename = '';         // El nombre del archivo de audio cargado
+
+        /* ===== PALETA DE COLORES DE CADA TEMA ===== */
+        /* Cada tema tiene sus colores, fuentes y degradados. Los uso para pintar el regalo */
+        const themeConfig = {
+            'red-love': {
+                bgGradient: 'radial-gradient(circle, #fff5f5 0%, #ffebeb 100%)',
+                primaryColor: '#f43f5e',       // rose-500
+                primaryColorHex: '#f43f5e',
+                accentColor: '#e11d48',        // rose-600
+                textColor: '#1e293b',          // slate-800
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                titleFont: "'Dancing Script', cursive",
+                glowColor: 'rgba(244, 63, 94, 0.4)',
+                accentText: '#be123c'
+            },
+            'sweet-pink': {
+                bgGradient: 'linear-gradient(135deg, #fff1f2 0%, #fce7f3 50%, #fbcfe8 100%)',
+                primaryColor: '#ec4899',       // pink-500
+                primaryColorHex: '#ec4899',
+                accentColor: '#db2777',        // pink-600
+                textColor: '#374151',          // slate-700
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                titleFont: "'Dancing Script', cursive",
+                glowColor: 'rgba(236, 72, 153, 0.4)',
+                accentText: '#9d174d'
+            },
+            'dark-luxury': {
+                bgGradient: 'linear-gradient(180deg, #020617 0%, #0f172a 50%, #1e1b4b 100%)',
+                primaryColor: '#f43f5e',       // rose-500
+                primaryColorHex: '#f43f5e',
+                accentColor: '#fb7185',        // rose-400
+                textColor: '#f1f5f9',          // slate-100
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                titleFont: "'Playfair Display', serif",
+                glowColor: 'rgba(244, 63, 94, 0.6)',
+                accentText: '#fda4af'
+            },
+            'emerald-gold': {
+                bgGradient: 'linear-gradient(135deg, #022c22 0%, #064e3b 100%)',
+                primaryColor: '#eab308',       // yellow-500 (oro)
+                primaryColorHex: '#eab308',
+                accentColor: '#facc15',        // yellow-400
+                textColor: '#ecfdf5',          // emerald-50
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                titleFont: "'Playfair Display', serif",
+                glowColor: 'rgba(234, 179, 8, 0.5)',
+                accentText: '#fef08a'
+            }
+        };
+
+        /* ===== INICIALIZACIÓN ===== */
+        /* Cuando carga la página, pongo el tema rojo por defecto y genero la vista previa */
+        window.onload = function() {
+            setTheme('red-love');
+            updatePreview();
+        }
+
+        /* ===== CAMBIAR EL TEMA SELECCIONADO ===== */
+        function setTheme(themeName) {
+            activeTheme = themeName;
+
+            /* Le quito el borde resaltado a todos los botones de tema */
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('border-rose-500');
+                btn.classList.add('border-transparent');
+            });
+
+            /* Y se lo pongo solo al botón del tema que acabo de elegir */
+            const selectedBtn = document.getElementById(`btn-theme-${themeName}`);
+            if (selectedBtn) {
+                selectedBtn.classList.remove('border-transparent');
+                selectedBtn.classList.add('border-rose-500');
+            }
+
+            updatePreview(); // Refresco la vista previa con el tema nuevo
+        }
+
+        /* ===== CARGA DE FOTOS CON COMPRESIÓN AUTOMÁTICA ===== */
+        function handlePhotoUpload(event) {
+            /* Convierto la lista de archivos a un array normal para poder recorrerla */
+            const files = Array.from(event.target.files);
+            if (!files.length) return; // Si no hay archivos, no hago nada
+
+            /* Solo permito hasta 5 fotos para que el archivo final no pese mucho */
+            const remainingSlots = 5 - imagesBase64.length;
+            if (remainingSlots <= 0) {
+                alert("Has alcanzado el límite de 5 fotos recomendadas para mantener el archivo ultra liviano.");
+                return;
+            }
+
+            /* Recorto la lista a la cantidad de espacios que me quedan disponibles */
+            const filesToProcess = files.slice(0, remainingSlots);
+
+            filesToProcess.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    /* Creo un objeto Image para poder leer el tamaño real de la foto */
+                    const img = new Image();
+                    img.src = e.target.result;
+                    img.onload = function() {
+                        /* Uso un canvas para redimensionar y comprimir la imagen */
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+
+                        /* Defino el tamaño máximo. Mantengo la proporción original */
+                        const MAX_WIDTH = 600;
+                        const MAX_HEIGHT = 600;
+                        let width = img.width;
+                        let height = img.height;
+
+                        /* Si la foto es más ancha que alta, limito por el ancho */
+                        if (width > height) {
+                            if (width > MAX_WIDTH) {
+                                height *= MAX_WIDTH / width;
+                                width = MAX_WIDTH;
+                            }
+                        } else {
+                            /* Si es más alta que ancha, limito por el alto */
+                            if (height > MAX_HEIGHT) {
+                                width *= MAX_HEIGHT / height;
+                                height = MAX_HEIGHT;
+                            }
+                        }
+
+                        /* Dibujo la imagen redimensionada en el canvas */
+                        canvas.width = width;
+                        canvas.height = height;
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        /* La exporto como JPEG comprimido al 65% para que pese poquito */
+                        const optimizedBase64 = canvas.toDataURL('image/jpeg', 0.65);
+
+                        /* La guardo en mi lista y actualizo todo */
+                        imagesBase64.push(optimizedBase64);
+                        renderPhotosThumbnails();
+                        updatePreview();
+                    };
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /* ===== PINTAR LAS MINIATURAS DE FOTOS EN EL CONSTRUCTOR ===== */
+        function renderPhotosThumbnails() {
+            const container = document.getElementById('photos-preview-list');
+            const counter = document.getElementById('photo-counter');
+            container.innerHTML = ''; // Limpio antes de volver a pintar
+
+            /* Actualizo el contador de fotos cargadas */
+            counter.innerText = `${imagesBase64.length} cargadas`;
+
+            /* Por cada foto creo una miniatura con su botón de eliminar */
+            imagesBase64.forEach((base64, index) => {
+                const div = document.createElement('div');
+                div.className = "relative w-16 h-16 rounded-xl overflow-hidden border border-rose-200 group shadow-sm";
+                div.innerHTML = `
+                    <img src="${base64}" class="w-full h-full object-cover">
+                    <button onclick="removePhoto(${index})" class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-xs transition-opacity rounded-xl">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        /* ===== ELIMINAR UNA FOTO DE LA LISTA ===== */
+        function removePhoto(index) {
+            imagesBase64.splice(index, 1); // Quito la foto en esa posición
+            renderPhotosThumbnails();
+            updatePreview();
+        }
+
+        /* ===== CARGA DE LA CANCIÓN MP3 ===== */
+        function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return; // Si no hay archivo, salgo
+
+            /* Si la canción pesa más de 8MB, le aviso al usuario para que la cambie */
+            if (file.size > 8 * 1024 * 1024) { // 8MB en bytes
+                alert("Advertencia: Esta canción pesa más de 8MB. Te recomendamos usar un archivo de música más corto o comprimido para que el HTML resultante se envíe mucho más rápido por WhatsApp.");
+            }
+
+            audioFilename = file.name;
+            const reader = new FileReader();
+
+            /* Muestro un mensaje de "cargando" mientras se procesa */
+            document.getElementById('audio-status-text').innerText = "Cargando e incrustando audio...";
+
+            reader.onload = function(e) {
+                /* Guardo el audio como base64 para incrustarlo dentro del HTML final */
+                audioBase64 = e.target.result;
+
+                /* Muestro la info del archivo cargado y actualizo los textos */
+                document.getElementById('audio-info-container').classList.remove('hidden');
+                document.getElementById('audio-filename').innerHTML = `<i class="fa-solid fa-music text-rose-500 mr-1.5"></i> ${audioFilename}`;
+                document.getElementById('audio-status-text').innerText = "¡Música cargada correctamente!";
+
+                updatePreview();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ===== QUITAR LA CANCIÓN CARGADA ===== */
+        function removeAudio() {
+            audioBase64 = '';
+            audioFilename = '';
+            document.getElementById('audio-info-container').classList.add('hidden');
+            document.getElementById('audio-status-text').innerText = "Selecciona la canción para dedicar";
+            document.getElementById('input-audio').value = ''; // Reinicio el input file
+            updatePreview();
+        }
+
+        /* ===== CERRAR MODALES ===== */
+        function closeModal(modalId) {
+            /* Le pongo la clase 'hidden' al modal indicado para ocultarlo */
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        /* ===== RECOGER TODOS LOS VALORES DEL FORMULARIO ===== */
+        /* Leo cada campo y, si está vacío, pongo un valor por defecto */
+        function getFormValues() {
+            return {
+                sender: document.getElementById('input-sender').value || 'Tú',
+                partner: document.getElementById('input-partner').value || 'Mi Amor',
+                headline: document.getElementById('input-headline').value || 'Un detalle para ti',
+                date: document.getElementById('input-date').value || '2024-01-01',
+                letter: document.getElementById('input-letter').value || '',
+                question: document.getElementById('input-question').value || '¿Me das un besito?',
+                answerYes: document.getElementById('input-answer-yes').value || '¡Siiii!',
+                theme: themeConfig[activeTheme] || themeConfig['red-love']
+            };
+        }
+
+        /* ===== ACTUALIZAR LA VISTA PREVIA EN VIVO ===== */
+        function updatePreview() {
+            const values = getFormValues();
+            const iframe = document.getElementById('preview-frame');
+
+            /* Genero el HTML del regalo (en modo preview) */
+            const frameContent = generateHTMLContent(values, true);
+
+            /* Lo inyecto dentro del iframe usando srcdoc */
+            iframe.srcdoc = frameContent;
+        }
+
+        /* ===== ESCAPAR TEXTO PARA EVITAR QUE ROMPA EL HTML ===== */
+        /* Esta función la creé para que comillas, < o > no dañen el código generado */
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* =================================================================
+           GENERACIÓN DEL HTML DEL REGALO
+           Esta es la función más importante: arma TODO el archivo que se
+           le va a regalar a la pareja. Devuelve un texto con HTML completo.
+           ================================================================= */
+        function generateHTMLContent(data, isPreview = false) {
+            /* ----- 1) Preparo la galería de fotos ----- */
+            let galleryHTML = '';
+            let photosToUse = [...imagesBase64]; // Copio mi lista de fotos
+
+            /* Si todavía no cargué fotos, uso unas de ejemplo solo para la vista previa */
+            if (photosToUse.length === 0) {
+                photosToUse = [
+                    'https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1494972308805-463bc619b34e?q=80&w=600&auto=format&fit=crop'
+                ];
+            }
+
+            /* Por cada foto creo una tarjeta tipo polaroid, con una rotación ligera */
+            photosToUse.forEach((imgSrc, index) => {
+                const rot = (index % 2 === 0) ? '-2deg' : '3deg'; // Alterno el ángulo
+                galleryHTML += `
+                    <div class="polaroid-card" style="--rotation: ${rot}; transform: rotate(${rot});">
+                        <img src="${imgSrc}" class="polaroid-img" alt="Foto romantica" onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IiNmNDNmNWUiPjxwYXRoIGQ9Ik0xMiAyMS4zNWwtMS40NS0xLjMyQzUuNCAxNS4zNiAyIDEyLjI4IDIgOC41IDIgNS40MiA0LjQyIDMgNy41IDNjMS43NCAwIDMuNDEuODEgNC41IDIuMDlDMTMuMDkgMy44MSAxNC43NiAzIDE2LjUgMyAxOS41OCAzIDIyIDUuNDIgMjIgOC41YzAgMy43OC0zLjQgNi44Ni04LjU1IDExLjU0TDEyIDIxLjM1eiIvPjwvc3ZnPg=='">
+                        <div class="polaroid-label">Momentos Contigo #${index + 1}</div>
+                    </div>
+                `;
+            });
+
+            /* ----- 2) Preparo el reproductor de música ----- */
+            let audioPlayerHTML = '';
+            if (audioBase64) {
+                /* Si hay canción cargada, armo el reproductor de vinilo completo */
+                audioPlayerHTML = `
+                    <div class="audio-container">
+                        <div class="vinyl-record-container">
+                            <div class="vinyl" id="vinyl-disk">
+                                <div class="vinyl-center"></div>
+                            </div>
+                        </div>
+                        <div class="audio-controls">
+                            <button onclick="toggleAudio()" class="play-btn" id="play-btn">
+                                <!-- Icono de play en SVG nativo (sin Font Awesome) -->
+                                <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px; height:14px;">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                            <div class="audio-info">
+                                <span class="audio-title">Nuestra Cancion Especial</span>
+                                <div class="progress-container" onclick="seekAudio(event)">
+                                    <div class="progress-bar" id="progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <audio id="romantic-song" loop>
+                            <source src="${audioBase64}" type="audio/mp3">
+                            <source src="${audioBase64}" type="audio/mpeg">
+                        </audio>
+                    </div>
+                `;
+            } else {
+                /* Si no hay canción, muestro un mensaje indicándolo */
+                audioPlayerHTML = `
+                    <div class="audio-container" style="padding: 20px; text-align: center; opacity: 0.85;">
+                        <!-- Icono de nota musical en SVG nativo -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${data.theme.primaryColorHex}" style="width:24px; height:24px; margin: 0 auto 8px;">
+                            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                        </svg>
+                        <p style="font-size: 11px; font-weight: 500;">(Sin musica cargada para reproducir)</p>
+                    </div>
+                `;
+            }
+
+            /* ----- 3) Convierto los saltos de línea de la carta en etiquetas <br> ----- */
+            const formattedLetter = escapeHTML(data.letter).replace(/\n/g, '<br>');
+
+            /* ----- 4) Devuelvo el HTML COMPLETO del regalo ----- */
+            /* Ojo: aquí dentro hay otro <script> escapado como <\/script> para que
+               el navegador no cierre por error mi script principal */
+            return `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para: ${escapeHTML(data.partner)}</title>
+    <!-- Fuentes de Google (la unica dependencia externa; los iconos ya son SVG nativos) -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Defino variables de color segun el tema elegido */
+        :root {
+            --bg-gradient: ${data.theme.bgGradient};
+            --primary-color: ${data.theme.primaryColorHex};
+            --accent-color: ${data.theme.accentColor};
+            --text-color: ${data.theme.textColor};
+            --accent-text: ${data.theme.accentText};
+            --font-family: ${data.theme.fontFamily};
+            --title-font: ${data.theme.titleFont};
+            --glow-color: ${data.theme.glowColor};
+        }
+
+        /* Reseteo basico para todos los elementos */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Canvas donde dibujo los corazones flotantes de fondo */
+        #hearts-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* La tarjeta principal que contiene todo el regalo */
+        .main-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 32px 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            text-align: center;
+        }
+
+        /* Ajustes especiales si el tema es "Noche Estrellada" (oscuro) */
+        ${data.theme === themeConfig['dark-luxury'] ? `
+        .main-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        ` : ''}
+
+        /* Ajustes especiales si el tema es "Esmeralda & Oro" */
+        ${data.theme === themeConfig['emerald-gold'] ? `
+        .main-card {
+            background: rgba(2, 44, 34, 0.9);
+            border: 1px solid rgba(234, 179, 8, 0.2);
+        }
+        ` : ''}
+
+        /* El corazon grande de arriba, con su latido animado */
+        .heart-icon-main {
+            font-size: 40px;
+            color: var(--primary-color);
+            filter: drop-shadow(0 0 10px var(--glow-color));
+            animation: beat 1.2s infinite alternate;
+            margin-bottom: -10px;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        /* Titulo principal del regalo */
+        .title {
+            font-family: var(--title-font);
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        /* Subtitulo (de quien viene el regalo) */
+        .subtitle {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        /* ===== CONTADOR DE TIEMPO ===== */
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 16px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        ${data.theme === themeConfig['dark-luxury'] ? `
+        .countdown-container {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        ` : ''}
+        ${data.theme === themeConfig['emerald-gold'] ? `
+        .countdown-container {
+            background: rgba(6, 78, 59, 0.5);
+            border: 1px solid rgba(234, 179, 8, 0.1);
+        }
+        ` : ''}
+
+        .countdown-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+            color: var(--accent-text);
+        }
+
+        /* Rejilla de 4 columnas: dias, horas, minutos y segundos */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .countdown-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .countdown-num {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .countdown-label {
+            font-size: 9px;
+            font-weight: 500;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        /* ===== REPRODUCTOR DE MUSICA TIPO VINILO ===== */
+        .audio-container {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+        }
+        ${data.theme === themeConfig['dark-luxury'] ? `
+        .audio-container {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        ` : ''}
+        ${data.theme === themeConfig['emerald-gold'] ? `
+        .audio-container {
+            background: rgba(6, 78, 59, 0.4);
+            border: 1px solid rgba(234, 179, 8, 0.15);
+        }
+        ` : ''}
+
+        .vinyl-record-container {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0;
+        }
+
+        /* El disco de vinilo que gira mientras suena la cancion */
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #222 30%, #050505 60%, #111 100%);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotateVinyl 4s linear infinite;
+            animation-play-state: paused; /* Empieza quieto hasta que den play */
+        }
+
+        .vinyl-center {
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            border: 3px solid #fff;
+        }
+
+        @keyframes rotateVinyl {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .audio-controls {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* Boton de play/pausa */
+        .play-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: none;
+            color: #fff;
+            font-size: 11px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px var(--glow-color);
+            transition: transform 0.2s;
+        }
+
+        .play-btn:active {
+            transform: scale(0.9);
+        }
+
+        .audio-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .audio-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        /* Barra de progreso de la cancion */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        ${data.theme === themeConfig['dark-luxury'] ? `
+        .progress-container {
+            background: rgba(255,255,255,0.15);
+        }
+        ` : ''}
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        /* ===== CAJA DE LA CARTA DE AMOR ===== */
+        .love-letter-box {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 24px;
+            padding: 24px 20px;
+            border: 1px dashed var(--primary-color);
+            text-align: left;
+            position: relative;
+        }
+        ${data.theme === themeConfig['dark-luxury'] ? `
+        .love-letter-box {
+            background: rgba(15, 23, 42, 0.6);
+            border-color: rgba(244, 63, 94, 0.4);
+        }
+        ` : ''}
+        ${data.theme === themeConfig['emerald-gold'] ? `
+        .love-letter-box {
+            background: rgba(2, 44, 34, 0.5);
+            border-color: rgba(234, 179, 8, 0.3);
+        }
+        ` : ''}
+
+        .letter-text {
+            font-size: 13.5px;
+            line-height: 1.6;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        /* ===== GALERIA DE FOTOS TIPO POLAROID ===== */
+        .gallery-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            align-items: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .polaroid-card {
+            background: #fff;
+            padding: 12px 12px 24px 12px;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .polaroid-img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover; /* La imagen se recorta para llenar el espacio sin deformarse */
+            border-radius: 2px;
+        }
+
+        .polaroid-label {
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            color: #475569;
+            text-align: center;
+        }
+
+        /* ===== MINI JUEGO INTERACTIVO ===== */
+        .game-card {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 24px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        ${data.theme === themeConfig['dark-luxury'] ? `
+        .game-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        ` : ''}
+        ${data.theme === themeConfig['emerald-gold'] ? `
+        .game-card {
+            background: rgba(6, 78, 59, 0.4);
+            border: 1px solid rgba(234, 179, 8, 0.15);
+        }
+        ` : ''}
+
+        .game-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .game-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            min-height: 50px;
+            position: relative;
+        }
+
+        .btn-love {
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-yes {
+            background: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 4px 8px var(--glow-color);
+        }
+
+        .btn-no {
+            background: #e2e8f0;
+            color: #475569;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* El mensaje que aparece al presionar SI. Empieza oculto */
+        .game-result {
+            display: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-color);
+            line-height: 1.4;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pie de la tarjeta */
+        .card-footer {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+
+        /* Mensajito flotante que invita a darle play a la musica */
+        .music-helper {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 500;
+            z-index: 100;
+            pointer-events: none;
+            text-align: center;
+            animation: bounceHelper 1.5s infinite alternate;
+        }
+
+        @keyframes bounceHelper {
+            0% { transform: translate(-50%, 0); }
+            100% { transform: translate(-50%, -5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas de fondo con los corazones flotantes -->
+    <canvas id="hearts-canvas"></canvas>
+
+    <!-- Tarjeta principal con todo el contenido del regalo -->
+    <main class="main-card">
+
+        <div>
+            <!-- Corazon gigante en SVG nativo: asi no dependo de Font Awesome y se ve siempre -->
+            <svg class="heart-icon-main" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:50px; height:50px; margin: 0 auto;">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+
+        <div>
+            <h1 class="title">${escapeHTML(data.headline)}</h1>
+            <p class="subtitle">Hecho con amor por <strong style="color: var(--primary-color);">${escapeHTML(data.sender)}</strong></p>
+        </div>
+
+        <!-- Contador de tiempo juntos -->
+        <div class="countdown-container">
+            <h3 class="countdown-title">Nuestro Tiempo Juntos</h3>
+            <div class="countdown-grid">
+                <div class="countdown-box">
+                    <span class="countdown-num" id="days-val">00</span>
+                    <span class="countdown-label">Dias</span>
+                </div>
+                <div class="countdown-box">
+                    <span class="countdown-num" id="hours-val">00</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-box">
+                    <span class="countdown-num" id="minutes-val">00</span>
+                    <span class="countdown-label">Min</span>
+                </div>
+                <div class="countdown-box">
+                    <span class="countdown-num" id="seconds-val">00</span>
+                    <span class="countdown-label">Seg</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aqui se inserta el reproductor de musica (o el aviso de sin musica) -->
+        ${audioPlayerHTML}
+
+        <!-- Carta de amor -->
+        <div class="love-letter-box">
+            <p class="letter-text">
+                ${formattedLetter}
+            </p>
+        </div>
+
+        <!-- Galeria de fotos tipo polaroid -->
+        <div class="gallery-container">
+            ${galleryHTML}
+        </div>
+
+        <!-- Mini juego de la pregunta especial -->
+        <div class="game-card">
+            <h4 class="game-title" id="game-title-text">${escapeHTML(data.question)}</h4>
+            <div class="game-buttons" id="game-btns-wrapper">
+                <button onclick="pressYes()" class="btn-love btn-yes" id="yes-btn">SI</button>
+                <button onmouseover="dodgeNo()" onclick="dodgeNo()" ontouchstart="dodgeNo()" class="btn-love btn-no" id="no-btn">No</button>
+            </div>
+            <p class="game-result" id="game-result-text">
+                ${escapeHTML(data.answerYes)}
+            </p>
+        </div>
+
+        <div class="card-footer">
+            Siempre Juntos - Con todo mi Amor
+        </div>
+
+    </main>
+
+    <!-- Mensajito flotante de ayuda (solo si hay musica cargada) -->
+    ${audioBase64 ? `<div class="music-helper" id="audio-helper-msg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:11px; height:11px; vertical-align:middle; margin-right:4px;"><path d="M8 5v14l11-7z"/></svg>Presiona Play en el Vinilo para reproducir la musica</div>` : ''}
+
+    <!-- ===== SCRIPT INTERNO DEL REGALO ===== -->
+    <script>
+        /* CONTADOR DE TIEMPO TRANSCURRIDO */
+        /* Creo el objeto fecha a partir de la fecha de aniversario */
+        var anniversaryDate = new Date("${data.date}T00:00:00");
+
+        function updateAnniversaryTimer() {
+            var now = new Date();
+            var difference = now - anniversaryDate; // Milisegundos de diferencia
+
+            /* Calculo dias, horas, minutos y segundos usando el valor absoluto.
+               Asi funciona igual si la fecha es del pasado o del futuro */
+            var absDiff = Math.abs(difference);
+            var days = Math.floor(absDiff / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((absDiff / (1000 * 60 * 60)) % 24);
+            var minutes = Math.floor((absDiff / 1000 / 60) % 60);
+            var seconds = Math.floor((absDiff / 1000) % 60);
+
+            /* Pinto los numeros en pantalla, siempre con 2 digitos */
+            document.getElementById('days-val').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours-val').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes-val').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds-val').innerText = String(seconds).padStart(2, '0');
+        }
+
+        /* Actualizo el contador cada segundo */
+        setInterval(updateAnniversaryTimer, 1000);
+        updateAnniversaryTimer(); // Y lo ejecuto una vez al inicio para no esperar
+
+        /* ===== REPRODUCTOR DE AUDIO ===== */
+        var audio = document.getElementById('romantic-song');
+        var vinylDisk = document.getElementById('vinyl-disk');
+        var playBtn = document.getElementById('play-btn');
+        var progressBar = document.getElementById('progress-bar');
+        var helperMsg = document.getElementById('audio-helper-msg');
+
+        /* Guardo los dos iconos en SVG: uno de play y otro de pausa.
+           Asi solo cambio el contenido del boton segun el estado */
+        var ICON_PLAY = '<svg id="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px; height:14px;"><path d="M8 5v14l11-7z"/></svg>';
+        var ICON_PAUSE = '<svg id="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:14px; height:14px;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
+        /* Solo configuro los eventos si realmente existe un audio */
+        if (audio) {
+            /* Mientras suena, actualizo la barra de progreso */
+            audio.addEventListener('timeupdate', function() {
+                if (audio.duration) {
+                    var percentage = (audio.currentTime / audio.duration) * 100;
+                    if (progressBar) progressBar.style.width = percentage + '%';
+                }
+            });
+
+            /* Cuando termina la cancion, detengo el giro y vuelvo al icono de play */
+            audio.addEventListener('ended', function() {
+                if (vinylDisk) vinylDisk.style.animationPlayState = 'paused';
+                if (playBtn) playBtn.innerHTML = ICON_PLAY;
+            });
+        }
+
+        /* Reproducir o pausar la cancion al tocar el boton */
+        function toggleAudio() {
+            if (!audio) return;
+
+            /* Oculto el mensajito de ayuda en cuanto le dan play */
+            if (helperMsg) helperMsg.style.display = 'none';
+
+            if (audio.paused) {
+                audio.play().then(function() {
+                    if (vinylDisk) vinylDisk.style.animationPlayState = 'running';
+                    /* Cambio al icono de pausa */
+                    if (playBtn) playBtn.innerHTML = ICON_PAUSE;
+                }).catch(function(err) {
+                    console.log("El navegador bloqueo la reproduccion:", err);
+                });
+            } else {
+                audio.pause();
+                if (vinylDisk) vinylDisk.style.animationPlayState = 'paused';
+                /* Vuelvo al icono de play */
+                if (playBtn) playBtn.innerHTML = ICON_PLAY;
+            }
+        }
+
+        /* Permite saltar a otra parte de la cancion al hacer clic en la barra */
+        function seekAudio(event) {
+            if (!audio || !audio.duration) return;
+            var container = event.currentTarget;
+            var containerWidth = container.clientWidth;
+            var clickPosition = event.offsetX;
+            var clickRatio = clickPosition / containerWidth;
+            audio.currentTime = clickRatio * audio.duration;
+        }
+
+        /* ===== EL BOTON "NO" QUE SE ESCAPA ===== */
+        function dodgeNo() {
+            var noBtn = document.getElementById('no-btn');
+            var wrapper = document.getElementById('game-btns-wrapper');
+            if (!noBtn || !wrapper) return;
+
+            /* Mido el contenedor para que el boton no se salga de el */
+            var wrapperRect = wrapper.getBoundingClientRect();
+            var maxX = wrapperRect.width - noBtn.clientWidth;
+            var maxY = 150; // Rango de movimiento vertical
+
+            /* Genero una posicion aleatoria dentro de ese rango */
+            var randomX = Math.random() * maxX;
+            var randomY = (Math.random() * maxY) - (maxY / 2);
+
+            /* Muevo el boton a esa posicion */
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        /* ===== ACCION AL PRESIONAR "SI" ===== */
+        function pressYes() {
+            /* Escondo los botones y la pregunta, y muestro el mensaje de respuesta */
+            document.getElementById('game-btns-wrapper').style.display = 'none';
+            document.getElementById('game-title-text').style.display = 'none';
+            document.getElementById('game-result-text').style.display = 'block';
+
+            /* Lanzo una lluvia de corazones de celebracion */
+            for (var i = 0; i < 35; i++) {
+                setTimeout(spawnCelebrationHeart, i * 80);
+            }
+        }
+
+        /* ===== CORAZONES FLOTANTES DE FONDO (CANVAS) ===== */
+        var canvas = document.getElementById('hearts-canvas');
+        var ctx = canvas.getContext('2d');
+
+        var hearts = [];
+
+        /* Ajusto el tamano del canvas al tamano de la ventana */
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        /* Clase que representa un corazon individual del fondo */
+        function Heart() {
+            this.reset();
+        }
+        Heart.prototype.reset = function() {
+            this.x = Math.random() * canvas.width;
+            this.y = canvas.height + Math.random() * 100;
+            this.size = Math.random() * 12 + 6;
+            this.speed = Math.random() * 1.5 + 0.5;
+            this.opacity = Math.random() * 0.5 + 0.2;
+            this.angle = Math.random() * Math.PI * 2;
+            this.spinSpeed = Math.random() * 0.02 - 0.01;
+        };
+        /* Dibuja el corazon usando curvas bezier */
+        Heart.prototype.draw = function() {
+            ctx.save();
+            ctx.globalAlpha = this.opacity;
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.angle);
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary-color');
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, 0, 0, this.size);
+            ctx.bezierCurveTo(this.size, 0, this.size/2, -this.size/2, 0, 0);
+            ctx.fill();
+
+            ctx.restore();
+        };
+        /* Mueve el corazon hacia arriba con una leve oscilacion lateral */
+        Heart.prototype.update = function() {
+            this.y -= this.speed;
+            this.angle += this.spinSpeed;
+            this.x += Math.sin(this.y / 30) * 0.5;
+
+            /* Si ya salio por arriba, lo reinicio abajo */
+            if (this.y < -30) {
+                this.y = canvas.height + 30;
+                this.x = Math.random() * canvas.width;
+            }
+        };
+
+        /* Creo 20 corazones para el fondo */
+        for (var i = 0; i < 20; i++) {
+            hearts.push(new Heart());
+        }
+
+        /* Bucle de animacion: limpio y vuelvo a dibujar cada cuadro */
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hearts.forEach(function(heart) {
+                heart.update();
+                heart.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        /* ===== CORAZONES DE CELEBRACION (al presionar SI) ===== */
+        function spawnCelebrationHeart() {
+            var h = document.createElement('div');
+            h.innerHTML = '\u2764\uFE0F'; /* Emoji de corazon rojo */
+            h.style.position = 'fixed';
+            h.style.left = (Math.random() * 80 + 10) + 'vw';
+            h.style.bottom = '-50px';
+            h.style.fontSize = (Math.random() * 24 + 16) + 'px';
+            h.style.pointerEvents = 'none';
+            h.style.zIndex = '9999';
+            h.style.transition = 'all 2s ease-out';
+
+            document.body.appendChild(h);
+
+            /* Fuerzo un reflow para que la transicion arranque bien */
+            h.getBoundingClientRect();
+
+            /* Lo mando hacia arriba girando y lo desvanezco */
+            h.style.transform = 'translateY(-110vh) rotate(' + (Math.random() * 360) + 'deg)';
+            h.style.opacity = '0';
+
+            /* Lo elimino del DOM despues de la animacion */
+            setTimeout(function() {
+                h.remove();
+            }, 2000);
+        }
+    <\/script>
+</body>
+</html>`;
+        }
+
+        /* =================================================================
+           GENERAR Y DESCARGAR EL ARCHIVO .HTML FINAL
+           Esta funcion arma el regalo y fuerza la descarga en el dispositivo.
+           ================================================================= */
+        function generateAndDownloadHTML() {
+            /* Recojo los valores del formulario */
+            const values = getFormValues();
+
+            /* Genero el HTML completo en modo final (isPreview = false) */
+            const compiledHTML = generateHTMLContent(values, false);
+
+            /* Creo un Blob (archivo en memoria) con el contenido HTML */
+            const blob = new Blob([compiledHTML], { type: 'text/html;charset=utf-8;' });
+
+            /* Creo un enlace temporal para disparar la descarga */
+            const downloadLink = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+
+            /* Armo un nombre de archivo limpio usando el nombre de la pareja */
+            const fileName = `detalle_romantico_${values.partner.toLowerCase().replace(/[^a-z0-9]/g, '_')}.html`;
+
+            downloadLink.href = url;
+            downloadLink.setAttribute("download", fileName);
+            document.body.appendChild(downloadLink);
+
+            /* Simulo el clic para que se descargue */
+            downloadLink.click();
+
+            /* Limpio: quito el enlace y libero la memoria del Blob */
+            document.body.removeChild(downloadLink);
+            URL.revokeObjectURL(url);
+
+            /* Muestro el modal de exito con las instrucciones de envio */
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
